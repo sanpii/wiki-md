@@ -16,8 +16,7 @@ static TEMPLATE_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/templates");
 struct Config {
     app_title: String,
     app_wiki_root: std::path::PathBuf,
-    listen_ip: String,
-    listen_port: u16,
+    listen_addr: std::net::SocketAddr,
 }
 
 struct Data {
@@ -33,12 +32,6 @@ async fn main() -> Result {
     envir::init();
 
     let config = Config::from_env()?;
-
-    let bind = format!(
-        "{}:{}",
-        config.listen_ip,
-        config.listen_port,
-    );
 
     actix_web::HttpServer::new(move || {
         let mut template = tera::Tera::new();
@@ -61,7 +54,7 @@ async fn main() -> Result {
             .route("/thumbnail/{slug:.*}", actix_web::web::get().to(thumbnail))
             .route("/{slug:.*}", actix_web::web::get().to(index))
     })
-    .bind(&bind)?
+    .bind(&config.listen_addr)?
     .run()
     .await?;
 
