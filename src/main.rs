@@ -12,6 +12,14 @@ use std::fmt::Write as _;
 
 static TEMPLATE_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/templates");
 
+#[derive(envir::Deserialize)]
+struct Config {
+    app_title: String,
+    app_wiki_root: std::path::PathBuf,
+    listen_ip: String,
+    listen_port: u16,
+}
+
 struct Data {
     template: tera::Tera,
     root: std::path::PathBuf,
@@ -20,16 +28,17 @@ struct Data {
 
 #[actix_web::main]
 async fn main() -> Result {
+    use envir::Deserialize as _;
+
     envir::init();
+
+    let config = Config::from_env()?;
 
     let bind = format!(
         "{}:{}",
-        envir::get("LISTEN_IP")?,
-        envir::get("LISTEN_PORT")?
+        config.listen_ip,
+        config.listen_port,
     );
-
-    let root = envir::get("APP_WIKI_ROOT")?;
-    let title = envir::get("APP_TITLE")?;
 
     actix_web::HttpServer::new(move || {
         let mut template = tera::Tera::new();
@@ -39,9 +48,9 @@ async fn main() -> Result {
             .unwrap();
 
         let data = Data {
-            root: std::path::PathBuf::from(&root),
+            root: std::path::PathBuf::from(&config.app_wiki_root),
             template,
-            title: title.clone(),
+            title: config.app_title.clone(),
         };
 
         let static_files = actix_files::Files::new("/static", "static/");

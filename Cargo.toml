@@ -7,12 +7,15 @@ edition = "2024"
 [dependencies]
 actix-files = "0.7"
 actix-web = "4.0"
-envir = "1.0"
 log = "0.4"
 image = "0.25"
 pulldown-cmark = "0.13"
 regex = "1.1"
 walkdir = "2.2"
+
+[dependencies.envir]
+version = "1.0"
+features = ["derive"]
 
 [dependencies.serde]
 version = "1.0"
