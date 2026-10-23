@@ -38,7 +38,7 @@ table td, table th {
     margin: 0;
 }
 
-.navbar-form input[type="text"] {
+.navbar form input[type="text"] {
     width: 400px;
 }
 

@@ -7,25 +7,22 @@
 
 {% block navbar %}
     {% if is_index %}
-        <form class="navbar-form" role="search">
-            <input type="text" class="form-control" autocomplete="off" placeholder="Search" id="search">
+        <form role="search">
+            <input type="text" class="form-control" autocomplete="off" placeholder="Search" id="search" />
         </form>
     {% endif %}
 {% endblock %}
 
 {% block content %}
     {% if toc | default(value='') | length > 0 %}
-        <div class="accordion d-print-none">
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#toc" aria-expanded="false">
-                        Table of contents
-                    </button>
-                </h2>
-                <div id="toc" class="accordion-collapse collapse">
-                    <div class="accordion-body">{{ toc | safe }}</div>
-                </div>
-            </div>
+        <div class="accordion d-print-none mb-5">
+            <details class="accordion-item">
+                <summary class="accordion-header">
+                    Table of contents
+                    <i class="accordion-icon bi bi-chevron-down"></i></a>
+                </summary>
+                <div class="accordion-body">{{ toc | safe }}</div>
+            </details>
         </div>
     {% endif %}
     {{ contents | safe }}

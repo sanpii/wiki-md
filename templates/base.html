@@ -11,10 +11,10 @@
     </head>
     <body>
 
-        <div class="navbar navbar-default" role="navigation">
+        <div class="navbar" role="navigation">
             <div class="container">
                 {% if nav is defined %}
-                    <div class="navbar-nav mr-auto">
+                    <div class="navbar-nav">
                         {{ nav | markdown | safe }}
                     </div>
                 {% endif %}
