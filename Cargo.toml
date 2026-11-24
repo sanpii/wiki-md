@@ -6,12 +6,16 @@ edition = "2024"
 
 [dependencies]
 actix-files = "0.7"
-actix-web = "4.0"
 log = "0.4"
 image = "0.25"
 pulldown-cmark = "0.13"
 regex = "1.1"
 walkdir = "2.2"
+
+[dependencies.actix-web]
+version = "4.0"
+default-features = false
+features = ["macros"]
 
 [dependencies.envir]
 version = "1.0"
